@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The University of Faisalabad (TUF) | Industry • Service • Education</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Theme Colors: TUF Maroon & Gold */
+        :root {
+            --primary-color: #7b1113; /* Deep Academic Maroon */
+            --secondary-color: #d4af37; /* Gold Accent */
+            --dark-text: #222;
+            --light-bg: #ffffff;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(123, 17, 19, 0.85), rgba(40, 5, 5, 0.9)), 
+                        url('https://unsplash.com') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p.motto {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p.subtext {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            color: #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--dark-text);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #e5c158;
+            transform: translateY(-2px);
+        }
+
+        /* Section Layout */
+        section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: auto;
+        }
+
+        /* Grid Cards (Faculties & Campuses) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Campuses Highlight */
+        .campus-bg {
+            background-color: #f0ecec;
+            max-width: 100%;
+        }
+
+        .campus-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Admission Inquiry Form */
+        .form-container {
+            background: var(--light-bg);
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #5c0c0e;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e1e1e;
+            color: #ccc;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer span {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">TUF <span>| The University of Faisalabad</span></div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#faculties">Faculties</a></li>
+                <li><a href="#campuses">Campuses</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="hero">
+        <p class="motto">Industry • Service • Education</p>
+        <h1>Welcome to The University of Faisalabad</h1>
+        <p class="subtext">Empowering future leaders through academic excellence, state-of-the-art research, and community service in the heart of Faisalabad.</p>
+        <a href="#admissions" class="btn">Apply Now</a>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
+            <h2>About TUF</h2>
+            <div class="underline"></div>
+        </div>
+        <p style="text-align: center; max-width: 850px; margin: auto; font-size: 1.05rem;">
+            Established under the patronage of the Madinah Foundation, The University of Faisalabad (TUF) is one of Pakistan's premier higher education institutions. Recognized by the Higher Education Commission (HEC), TUF bridges the gap between academic theory and industrial application.
+        </p>
+    </section>
+
+    <!-- Faculties Section -->
+    <section id="faculties">
+        <div class="section-title">
+            <h2>Academic Faculties</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Medicine & Allied Health</h3>
+                <p>Offering MBBS, BDS, Doctor of Physical Therapy (DPT), Optometry, and Nutrition Sciences with clinical training at Madinah Teaching Hospital.</p>
+            </div>
+            <div class="card">
+                <h3>Engineering & Technology</h3>
+                <p>PEC-accredited programs in Electrical Engineering, Civil Engineering, and Engineering Technology designed for modern industrial challenges.</p>
+            </div>
+            <div class="card">
+                <h3>Information Technology</h3>
+                <p>Cutting-edge degrees in Computer Science, Software Engineering, Artificial Intelligence, and Data Science.</p>
+            </div>
+            <div class="card">
+                <h3>Management Studies</h3>
+                <p>Developing business innovators through BBA, MBA, Accounting & Finance, and Commerce programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campuses Section -->
+    <div class="campus-bg">
+        <section id="campuses" class="campus-container">
+            <div class="section-title">
+                <h2>Our Campuses</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Saleem Campus</h3>
+                    <p><strong>Location:</strong> Sargodha Road, Faisalabad</p>
+                    <p>Dedicated to female education, featuring modern laboratories, digital libraries, and adjacent clinical facilities.</p>
+                </div>
+                <div class="card">
+                    <h3>Amin Campus</h3>
+                    <p><strong>Location:</strong> West Canal Road, Faisalabad</p>
+                    <p>Focused on Engineering, IT, and Management Sciences with expansive sports grounds and research centers.</p>
+                </div>
+                <div class="card">
+                    <h3>Jinnah Campus</h3>
+                    <p><strong>Location:</strong> Jaranwala Road, Faisalabad</p>
